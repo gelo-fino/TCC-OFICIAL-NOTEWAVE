@@ -1,0 +1,297 @@
+/* Configurações Globais e Variáveis */
+:root {
+    --bg-main: #fcfbfc;
+    --bg-sidebar: #ffffff;
+    --primary-blue: #002d72;
+    --active-blue: #003da5;
+    --text-dark: #1c1c1c;
+    --text-muted: #666666;
+    --text-light: #002d72;
+    --border-color: #666666;
+    --border-active: #002d72;
+    --timeline-line: #002d72;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-dark);
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Container Principal do Dashboard */
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    max-width: 1200px;
+    height: 90vh;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+/* Barra Lateral */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin-bottom: 48px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+.menu-item i {
+    width: 20px;
+    font-size: 16px;
+}
+
+.menu-item:hover {
+    background-color: #f1f5f9;
+    color: var(--text-dark);
+}
+
+.menu-item.active {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+}
+
+/* Área de Conteúdo Principal */
+.main-content {
+    flex-grow: 1;
+    padding: 50px 60px;
+    background-color: var(--bg-main);
+    overflow-y: auto;
+}
+
+.content-header h1 {
+    font-size: 28px;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.content-header p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+/* Linha do Tempo / Lista de Exercícios */
+.lessons-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Linha vertical conectora */
+.lessons-timeline::before {
+    content: '';
+    position: absolute;
+    left: 42px;
+    top: 30px;
+    bottom: 30px;
+    width: 2px;
+    background-color: var(--timeline-line);
+    z-index: 1;
+}
+
+/* Modificadores da linha com base no status do item final */
+.lessons-timeline:has(.timeline-item.locked)::before {
+    bottom: 120px; /* Para a linha antes do item bloqueado */
+}
+
+/* Item Base da Timeline */
+.timeline-item {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 20px 30px;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.timeline-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+/* Indicadores de Status (Bolas e Números) */
+.status-indicator {
+    position: relative;
+    width: 84px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.check-icon {
+    width: 26px;
+    height: 26px;
+    background-color: var(--primary-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+}
+
+.step-number {
+    width: 36px;
+    height: 36px;
+    background-color: var(--primary-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* Textos da Aula */
+.lesson-info {
+    flex-grow: 1;
+}
+
+.lesson-info h3 {
+    font-size: 16px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.lesson-info p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* Seta / Cadeado Lateral */
+.lesson-action {
+    color: var(--text-muted);
+    font-size: 16px;
+    padding-left: 20px;
+}
+
+/* --- Estados Customizados das Aulas --- */
+
+/* 1. Item Ativo / Selecionado Atual */
+.timeline-item.active {
+    border: 2px solid var(--border-active);
+    padding: 19px 29px; /* Compensação da borda mais larga */
+}
+
+.timeline-item.active .status-indicator {
+    padding-left: 38px; /* Alinha o número sozinho com os de cima */
+}
+
+
+/* 3. Item Bloqueado */
+.timeline-item.locked {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.timeline-item.locked .step-number {
+    background-color: #e2e8f0;
+    color: var(--text-light);
+}
+
+.timeline-item.locked .lesson-info h3,
+.timeline-item.locked .lesson-info p {
+    color: var(--text-light);
+}
+
+.timeline-item.locked .lesson-action {
+    color: var(--text-light);
+}
+
+/* Configuração básica do menu */
+.sidebar-menu {
+    width: 250px;
+    background-color: #ffffff;
+    padding: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.sidebar-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    margin-bottom: 8px;
+}
+
+/* Estado padrão: Fundo branco para todos os itens */
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 20px;
+    text-decoration: none;
+    background-color: #ffffff; /* Fundo branco padrão */
+    color: #333333; /* Cor do texto e ícone padrão */
+    border-radius: 6px;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transição suave */
+}
+
+/* Garante que o ícone herde a cor do texto */
+.menu-item i {
+    font-size: 18px;
+    color: inherit; 
+}
+
+/* Estado Hover: Fundo azul e texto/ícone branco ao passar o mouse */
+.menu-item:hover {
+    background-color: #002d72; /* Azul padrão (mude para o seu tom de azul) */
+    color: #ffffff; /* Texto e ícone brancos */
+}
+

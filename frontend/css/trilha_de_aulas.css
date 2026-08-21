@@ -1,23 +1,44 @@
-/* Configurações Globais e Variáveis */
+/* --- VARIÁVEIS DO SISTEMA (MODO CLARO ORIGINAL) --- */
 :root {
     --bg-main: #fcfbfc;
     --bg-sidebar: #ffffff;
+    --bg-card: #ffffff;             /* Fundo padrão das caixas das aulas */
     --primary-blue: #002d72;
     --active-blue: #003da5;
     --text-dark: #1c1c1c;
     --text-muted: #666666;
     --text-light: #002d72;
-    --border-color: #666666;
+    --border-color: #e0e0e0;        /* Borda cinza suave original */
     --border-active: #002d72;
     --timeline-line: #002d72;
+    
+    /* Variáveis extras integradas da tela de configurações para compatibilidade global */
+    --accent-color: #0c1a30;
 }
 
-* {
+/* --- PALETA DE CORES OFICIAL DO MODO ESCURO (SUA REFERÊNCIA) --- */
+body.dark-mode {
+    --bg-main: #0b132b;             /* Fundo da tela escuro */
+    --bg-sidebar: #131c35;          /* Menu lateral escuro */
+    --bg-card: #1c2541;             /* Caixas das aulas escuras */
+    --text-dark: #ffffff;           /* Títulos em branco */
+    --text-muted: #94a3b8;          /* Descrições em cinza claro */
+    --text-light: #38bdf8;
+    --border-color: #2e3a59;        /* Bordas discretas escuras */
+    --border-active: #38bdf8;
+    --timeline-line: #38bdf8;       /* Linha conectora azul brilhante */
+    --primary-blue: #38bdf8;        /* Círculos e números em azul brilhante */
+    
+    /* Ajuste de compatibilidade para a tela de configurações */
+    --accent-color: #ffffff;
+}
+
+/* --- ESTILOS GLOBAIS --- */
+*, *::before, *::after {
     margin: 0;
     padding: 0;
-    box-shadow: none;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
 }
 
 body {
@@ -25,28 +46,31 @@ body {
     color: var(--text-dark);
     width: 100%;
     min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Container Principal do Dashboard */
 .dashboard-container {
     display: flex;
-    width: 100%;
-    max-width: 1200px;
-    height: 90vh;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-    overflow: hidden;
+    width: 100vw;
+    min-height: 100vh;
+    background-color: var(--bg-main);
 }
 
 /* Barra Lateral */
 .sidebar {
     width: 260px;
+    min-width: 260px;
+    height: 100vh;
     background-color: var(--bg-sidebar);
     border-right: 1px solid var(--border-color);
-    padding: 40px 24px;
+    padding: 32px 20px;
     display: flex;
     flex-direction: column;
+    position: sticky;
+    top: 0;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .logo {
@@ -59,13 +83,21 @@ body {
     margin-bottom: 48px;
 }
 
+/* DEPOIS (Agrupa os botões no topo e deixa o vazio apenas acima de Sair) */
 .menu {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    flex-grow: 1;
+    gap: 12px; /* Espaçamento fixo ideal entre as opções do menu */
+    /* flex-grow removido para os botões ficarem juntos */
 }
 
+.sidebar-footer {
+    margin-top: auto; /* Garante que apenas o botão Sair vá para o final da tela */
+    padding-top: 32px; /* Garante uma distância mínima caso a tela seja pequena */
+}
+
+
+/* Estado Padrão e Interações dos Itens do Menu */
 .menu-item {
     display: flex;
     align-items: center;
@@ -76,19 +108,17 @@ body {
     font-size: 15px;
     font-weight: 500;
     border-radius: 8px;
-    transition: all 0.2s ease;
+    background-color: transparent;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .menu-item i {
     width: 20px;
     font-size: 16px;
+    color: inherit; 
 }
 
-.menu-item:hover {
-    background-color: #f1f5f9;
-    color: var(--text-dark);
-}
-
+.menu-item:hover,
 .menu-item.active {
     background-color: var(--primary-blue);
     color: #ffffff;
@@ -101,9 +131,11 @@ body {
 /* Área de Conteúdo Principal */
 .main-content {
     flex-grow: 1;
-    padding: 50px 60px;
+    padding: 40px 60px;
     background-color: var(--bg-main);
+    min-height: 100vh;
     overflow-y: auto;
+    transition: background-color 0.3s ease;
 }
 
 .content-header h1 {
@@ -124,6 +156,8 @@ body {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    max-width: 900px;
+    width: 100%;
 }
 
 /* Linha vertical conectora */
@@ -136,29 +170,29 @@ body {
     width: 2px;
     background-color: var(--timeline-line);
     z-index: 1;
+    transition: background-color 0.3s ease;
 }
 
-/* Modificadores da linha com base no status do item final */
 .lessons-timeline:has(.timeline-item.locked)::before {
-    bottom: 120px; /* Para a linha antes do item bloqueado */
+    bottom: 120px;
 }
 
-/* Item Base da Timeline */
+/* Item Base da Timeline (Cards das Aulas) */
 .timeline-item {
     position: relative;
     z-index: 2;
     display: flex;
     align-items: center;
-    background: #ffffff;
+    background-color: var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 12px;
     padding: 20px 30px;
     cursor: pointer;
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    transition: box-shadow 0.2s ease, border-color 0.3s ease, background-color 0.3s ease;
 }
 
 .timeline-item:hover {
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
 /* Indicadores de Status (Bolas e Números) */
@@ -180,6 +214,7 @@ body {
     align-items: center;
     justify-content: center;
     font-size: 11px;
+    transition: background-color 0.3s ease;
 }
 
 .step-number {
@@ -193,6 +228,7 @@ body {
     justify-content: center;
     font-weight: bold;
     font-size: 15px;
+    transition: background-color 0.3s ease;
 }
 
 /* Textos da Aula */
@@ -220,78 +256,51 @@ body {
 
 /* --- Estados Customizados das Aulas --- */
 
-/* 1. Item Ativo / Selecionado Atual */
+/* Item Ativo / Selecionado Atual */
 .timeline-item.active {
     border: 2px solid var(--border-active);
-    padding: 19px 29px; /* Compensação da borda mais larga */
+    padding: 19px 29px;
 }
 
 .timeline-item.active .status-indicator {
-    padding-left: 38px; /* Alinha o número sozinho com os de cima */
+    padding-left: 38px;
 }
 
-
-/* 3. Item Bloqueado */
+/* DEPOIS (Código corrigido e limpo) */
 .timeline-item.locked {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
+/* O fundo cinza deve ir apenas na bolinha do número */
 .timeline-item.locked .step-number {
-    background-color: #e2e8f0;
-    color: var(--text-light);
+    background-color: #2e3a59; /* Cor escura sutil combinando com o modo noturno */
+    color: var(--text-muted);
 }
 
+/* Os textos apenas mudam de cor, sem ganhar fundo */
 .timeline-item.locked .lesson-info h3,
-.timeline-item.locked .lesson-info p {
-    color: var(--text-light);
-}
-
+.timeline-item.locked .lesson-info p,
 .timeline-item.locked .lesson-action {
-    color: var(--text-light);
+    background-color: transparent !important; /* Remove qualquer grifado */
+    color: var(--text-muted);
 }
 
-/* Configuração básica do menu */
+
+/* Configuração Básica do Menu Lateral Alternativo */
 .sidebar-menu {
     width: 250px;
-    background-color: #ffffff;
+    background-color: var(--bg-sidebar);
     padding: 10px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
     border-radius: 8px;
+    transition: background-color 0.3s ease;
 }
 
 .sidebar-menu ul {
     list-style: none;
-    padding: 0;
-    margin: 0;
 }
 
 .sidebar-menu li {
     margin-bottom: 8px;
 }
-
-/* Estado padrão: Fundo branco para todos os itens */
-.menu-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 12px 20px;
-    text-decoration: none;
-    background-color: #ffffff; /* Fundo branco padrão */
-    color: #333333; /* Cor do texto e ícone padrão */
-    border-radius: 6px;
-    transition: background-color 0.3s ease, color 0.3s ease; /* Transição suave */
-}
-
-/* Garante que o ícone herde a cor do texto */
-.menu-item i {
-    font-size: 18px;
-    color: inherit; 
-}
-
-/* Estado Hover: Fundo azul e texto/ícone branco ao passar o mouse */
-.menu-item:hover {
-    background-color: #002d72; /* Azul padrão (mude para o seu tom de azul) */
-    color: #ffffff; /* Texto e ícone brancos */
-}
-
